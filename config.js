@@ -1,0 +1,2 @@
+https://gezmevubzyelhxcjqnqb.supabase.co
+sb_publishable_dT8e2BnI_YJYB4bptYpZ7g_hsGEsgbW
