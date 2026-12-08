@@ -308,6 +308,17 @@ function renderRosters(players) {
 }
 
 function renderHistory(history) {
+  const items = (history || []).slice(-8);
+
+  $("auctionHistory").innerHTML = items.length
+    ? items.map(item => `
+        <div class="history-row">
+          <b>${esc(item.name || item.player || "Oyuncu")}</b>
+          <span>${esc(item.action || "İşlem")}</span>
+        </div>
+      `).join("")
+    : "Henüz satış yapılmadı.";
+}
   const items = (history || []).slice(-8).reverse();
 
   $("auctionHistory").innerHTML = items.length
