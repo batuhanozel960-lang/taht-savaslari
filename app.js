@@ -338,13 +338,12 @@ function renderAuction(state) {
   $('portrait').innerHTML = commander[5]
     ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">
     : esc(commander[3]);
-
   $('charName').textContent = commander[0];
   $('charOrigin').textContent = commander[1];
   $('charBio').textContent = commander[2];
   $('commanderQuote').textContent = “${commander[6] || ''}”;
 
-  $('commanderType').textContent =
+ $('commanderQuote').textContent = “${commander[6] || ''}”;
     commander[7] === 'bot' ? 'BOT KOMUTANI' : 'TARİHÎ KOMUTAN';
 
   $('speakQuote').onclick = () => speakCommander(commander);
