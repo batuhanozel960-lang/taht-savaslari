@@ -327,8 +327,7 @@ function renderAuction(state) {
 
   const commander = state.deck?.[state.index];
 
- $('remaining').textContent =
-    ${Math.max(0, (state.deck?.length || 0) - state.index)} karakter kaldı;
+ $('remaining').textContent = `${Math.max(0, (state.deck?.length || 0) - state.index)} karakter kaldı`;
 
   if (!commander) {
     $('charName').textContent = 'Açık artırma tamamlandı';
@@ -336,7 +335,7 @@ function renderAuction(state) {
   }
 
  $('portrait').innerHTML = commander[5]
-    ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">
+    ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">`
     : esc(commander[3]);
 
   $('charName').textContent = commander[0];
@@ -350,7 +349,7 @@ function renderAuction(state) {
   $('speakQuote').onclick = () => speakCommander(commander);
 
   $('charStats').innerHTML = commander[4].map((value, index) =>
-    <div class="stat">${statNames[index]}<b>${value}</b></div>
+    `<div class="stat">${statNames[index]}<b>${value}</b></div>`
   ).join('');
 
   $('bid').textContent = state.bid || 'İlk teklif bekleniyor';
