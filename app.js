@@ -346,7 +346,7 @@ function renderAuction(state) {
 
   const commander = state.deck?.[state.index];
   $("remaining").textContent =
-    ${Math.max(0, (state.deck?.length || 0) - state.index)} karakter kaldı;
+  $DIL1 karakter kaldı;
 
   if (!commander) {
     $("charName").textContent = "Açık artırma tamamlandı";
