@@ -1,722 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
   <title>Taht Savaşları</title>
-
-  <style>
-    :root {
-      --bg: #090909;
-      --panel: #151515;
-      --panel2: #1d1a14;
-      --gold: #d5ad55;
-      --gold-light: #f3d78e;
-      --text: #f4f0e7;
-      --muted: #a7a092;
-      --red: #a83232;
-      --green: #27834d;
-      --border: #4a3b20;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at top, #302515 0%, #11100d 40%, #070707 100%);
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 13px 18px;
-      background: linear-gradient(145deg, #d5ad55, #98702b);
-      color: #171109;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    button:hover:not(:disabled) {
-      filter: brightness(1.15);
-      transform: translateY(-1px);
-    }
-
-    button:disabled {
-      cursor: not-allowed;
-      opacity: .35;
-      filter: grayscale(.6);
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      color: white;
-      background: #0c0c0c;
-      border: 1px solid #66512c;
-      border-radius: 7px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--gold-light);
-    }
-
-    .container {
-      width: min(1100px, 94%);
-      margin: auto;
-      padding: 22px 0 55px;
-    }
-
-    .header {
-      text-align: center;
-      padding: 30px 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-
-    .crown {
-      font-size: 42px;
-      color: var(--gold);
-    }
-
-    h1 {
-      color: var(--gold-light);
-      font-size: clamp(30px, 6vw, 52px);
-      letter-spacing: 4px;
-      margin: 8px 0;
-      text-shadow: 0 3px 15px #8a641c55;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      letter-spacing: 3px;
-      font-size: 12px;
-    }
-
-    h2, h3 {
-      color: var(--gold-light);
-    }
-
-    .panel {
-      background: linear-gradient(145deg, #1a1916, #101010);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 30px #0008;
-    }
-
-    .panel-title {
-      text-align: center;
-      color: var(--gold);
-      letter-spacing: 2px;
-      margin-top: 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .setup-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .setup-grid input {
-      grid-column: 1 / -1;
-    }
-
-    .setup-grid button {
-      width: 100%;
-    }
-
-    .secondary {
-      background: #25221b;
-      color: var(--gold-light);
-      border-color: var(--border);
-    }
-
-    .danger {
-      background: #642626;
-      color: white;
-      border-color: #8d3d3d;
-    }
-
-    .music-button {
-      display: block;
-      margin: 18px auto 0;
-      background: #201d16;
-      color: var(--gold-light);
-      border-color: var(--gold);
-    }
-
-    .message {
-      min-height: 22px;
-      text-align: center;
-      color: #e7bd70;
-      margin-top: 15px;
-      overflow-wrap: anywhere;
-    }
-
-    .room-code {
-      color: var(--gold-light);
-      font-size: 30px;
-      letter-spacing: 6px;
-      text-align: center;
-      margin: 12px 0;
-    }
-
-    .center {
-      text-align: center;
-    }
-
-    .gold {
-      color: var(--gold-light);
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .tiny {
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .players {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      margin: 18px 0;
-    }
-
-    .player {
-      background: #111;
-      border: 1px solid #554323;
-      border-radius: 9px;
-      padding: 16px;
-      min-width: 0;
-    }
-
-    .player.active {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 15px #d5ad5530;
-    }
-
-    .money {
-      font-size: 27px;
-      font-weight: bold;
-      margin: 7px 0;
-    }
-
-    .budget-track, .bar {
-      height: 9px;
-      background: #35312a;
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .budget-track span, .fill {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, #a4772d, #f1d17b);
-      border-radius: 20px;
-      transition: width .4s;
-    }
-
-    .commander-card {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 22px;
-      align-items: center;
-    }
-
-    .portrait {
-      width: 100%;
-      height: 230px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      background: linear-gradient(145deg, #302719, #090909);
-      border: 2px solid var(--gold);
-      border-radius: 10px;
-      color: var(--gold);
-      font-size: 65px;
-    }
-
-    .portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .commander-name {
-      font-size: clamp(25px, 4vw, 38px);
-      margin: 5px 0;
-      color: var(--gold-light);
-    }
-
-    .commander-quote {
-      color: #e0c88e;
-      font-style: italic;
-      line-height: 1.6;
-      border-left: 2px solid var(--gold);
-      padding-left: 12px;
-      margin: 15px 0;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin-top: 18px;
-    }
-
-    .stat {
-      text-align: center;
-      padding: 10px 4px;
-      background: #262116;
-      border: 1px solid #4d3b1e;
-      border-radius: 6px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .stat b {
-      display: block;
-      color: var(--gold-light);
-      font-size: 20px;
-      margin-top: 5px;
-    }
-
-    .auction-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .auction-actions button {
-      flex: 1;
-      min-width: 150px;
-    }
-
-    .rosters {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .roster-list {
-      line-height: 1.9;
-      margin-top: 8px;
-      overflow-wrap: anywhere;
-    }
-
-    .history-row {
-      padding: 9px 0;
-      border-bottom: 1px solid #302a20;
-      font-size: 14px;
-    }
-
-    .battle-teams {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .troop-count {
-      display: block;
-      font-size: 23px;
-      color: var(--gold-light);
-      margin-top: 12px;
-    }
-
-    .battlefield {
-      position: relative;
-      min-height: 220px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      border: 1px solid #67502b;
-      border-radius: 12px;
-      background:
-        linear-gradient(180deg, #25201a 0%, #55412a 45%, #20180f 100%);
-      margin: 18px 0;
-    }
-
-    .battlefield::before {
-      content: "⚔️";
-      position: absolute;
-      font-size: 110px;
-      color: #d8b86b25;
-    }
-
-    .army {
-      position: relative;
-      z-index: 1;
-      font-size: clamp(34px, 7vw, 70px);
-      text-shadow: 0 4px 10px #000;
-    }
-
-    .battlefield.animate .army:first-child {
-      animation: advanceLeft 1.2s ease-in-out;
-    }
-
-    .battlefield.animate .army:last-child {
-      animation: advanceRight 1.2s ease-in-out;
-    }
-
-    .battlefield.battle-flash {
-      animation: flash .45s;
-    }
-
-    @keyframes advanceLeft {
-      50% { transform: translateX(30px) scale(1.15); }
-    }
-
-    @keyframes advanceRight {
-      50% { transform: translateX(-30px) scale(1.15); }
-    }
-
-    @keyframes flash {
-      50% { filter: brightness(1.7); }
-    }
-
-    .battle-stage {
-      text-align: center;
-      color: var(--gold-light);
-      line-height: 1.6;
-      font-size: 17px;
-      min-height: 50px;
-    }
-
-    .logs {
-      max-height: 300px;
-      overflow-y: auto;
-    }
-
-    .log {
-      padding: 13px;
-      border-bottom: 1px solid #403522;
-      line-height: 1.6;
-    }
-
-    .reveal {
-      animation: reveal .5s ease;
-    }
-
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .result {
-      text-align: center;
-      border: 1px solid var(--gold);
-      background: radial-gradient(ellipse, #403019, #15120d 75%);
-    }
-
-    .winner {
-      font-size: clamp(27px, 5vw, 42px);
-      color: var(--gold-light);
-      margin: 15px 0;
-    }
-
-    .survivor-row, .score-row {
-      padding: 14px 0;
-      border-bottom: 1px solid #41341f;
-      text-align: left;
-    }
-
-    .survivor-row .row, .score-row .row {
-      margin-bottom: 7px;
-    }
-
-    .footer {
-      text-align: center;
-      color: #777064;
-      font-size: 12px;
-      padding: 25px 0;
-    }
-
-    @media (max-width: 650px) {
-      .container {
-        width: 94%;
-        padding-top: 10px;
-      }
-
-      .panel {
-        padding: 15px;
-      }
-
-      .commander-card {
-        grid-template-columns: 1fr;
-      }
-
-      .portrait {
-        height: 220px;
-        max-width: 260px;
-        margin: auto;
-      }
-
-      .stats {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .players, .battle-teams, .rosters {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-
-      .player {
-        padding: 11px;
-      }
-
-      .setup-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .setup-grid input {
-        grid-column: auto;
-      }
-
-      .auction-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .auction-actions button {
-        min-width: 0;
-        padding: 12px 7px;
-        font-size: 13px;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
-  <main class="container">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">♛</span><span>TAHT <b>SAVAŞLARI</b></span></a>
+    <div class="top-actions"><span class="online-dot"></span><span id="connectionLabel">Bağlantı bekleniyor</span><button id="musicButton" class="icon-button" type="button" title="Müziği aç/kapat">♫</button></div>
+  </header>
 
-    <header class="header">
-      <div class="crown">♛</div>
-      <h1>TAHT SAVAŞLARI</h1>
-      <div class="subtitle">KOMUTANLARIN MÜCADELESİ</div>
-    </header>
-
-    <!-- OYUN KURULUMU -->
-    <section id="setup" class="panel">
-      <h2 class="panel-title">SAVAŞA KATIL</h2>
-
-      <p class="center muted">
-        Kendi ordunu kur. Komutanlarını seç. Taht için savaş.
-      </p>
-
+  <main class="shell">
+    <section id="setupScreen" class="screen setup-screen">
+      <div class="hero">
+        <div class="eyebrow"><span></span> TARİHİN KADERİ SENİN ELİNDE <span></span></div>
+        <h1>TAHT <em>SAVAŞLARI</em></h1>
+        <p class="hero-copy">Tarihin büyük komutanlarını açık artırmayla topla. Ordunu kur. Rakibini meydan savaşında yen.</p>
+      </div>
       <div class="setup-grid">
-        <input
-          id="name"
-          type="text"
-          maxlength="24"
-          placeholder="Oyuncu adını yaz"
-          autocomplete="nickname"
-        >
-
-        <button id="create">♛ ODA OLUŞTUR</button>
-
-        <input
-          id="code"
-          type="text"
-          maxlength="8"
-          placeholder="Arkadaşının oda kodu"
-          autocomplete="off"
-        >
-
-        <button id="join" class="secondary">⚔️ ODAYA KATIL</button>
+        <article class="panel setup-panel">
+          <div class="panel-kicker">YENİ BİR MÜCADELE</div>
+          <h2>Oyun kur</h2>
+          <p>Yeni bir oda aç ve oda kodunu rakibinle paylaş.</p>
+          <label for="playerName">Komutan adın</label>
+          <input id="playerName" maxlength="22" placeholder="Adını yaz" autocomplete="nickname">
+          <button id="createRoomButton" class="primary-button" type="button">♛ ODA OLUŞTUR</button>
+          <div id="createMessage" class="form-message" aria-live="polite"></div>
+        </article>
+        <article class="panel setup-panel">
+          <div class="panel-kicker">MEYDANA KATIL</div>
+          <h2>Odaya gir</h2>
+          <p>Rakibinin paylaştığı oda kodunu girerek oyuna katıl.</p>
+          <label for="roomCodeInput">Oda kodu</label>
+          <input id="roomCodeInput" maxlength="6" placeholder="ÖRN. K7M2QX" autocomplete="off" class="code-input">
+          <button id="joinRoomButton" class="secondary-button" type="button">⚔ ODAYA KATIL</button>
+          <div id="joinMessage" class="form-message" aria-live="polite"></div>
+        </article>
       </div>
-
-      <button id="music" class="music-button">
-        ♫ SAVAŞ MÜZİĞİNİ AÇ
-      </button>
-
-      <div id="setupMsg" class="message"></div>
+      <div class="rules-strip">
+        <div><b>20</b><span>Başlangıç altını</span></div><i></i>
+        <div><b>5</b><span>Komutan sınırı</span></div><i></i>
+        <div><b>37</b><span>Seçilebilir karakter</span></div><i></i>
+        <div><b>1</b><span>Ücretsiz pas hakkı</span></div>
+      </div>
+      <p class="footer-note">İki oyuncu • Çevrim içi açık artırma • Otomatik meydan savaşı</p>
     </section>
 
-    <!-- BEKLEME EKRANI -->
-    <section id="waiting" class="panel hidden">
-      <h2 class="panel-title">SAVAŞ ODASI</h2>
-
-      <p class="center muted">Arkadaşını bu odaya davet et.</p>
-
-      <div id="roomCode" class="room-code">------</div>
-
-      <div class="center">
-        <button id="copy">ODA KODUNU KOPYALA</button>
-      </div>
-
-      <p id="waitingText" class="center gold">
-        Arkadaşının katılması bekleniyor.
-      </p>
-
-      <div class="center muted tiny">
-        İKİ OYUNCU KATILDIĞINDA AÇIK ARTIRMA BAŞLAYACAK
+    <section id="waitingScreen" class="screen hidden">
+      <div class="panel waiting-panel">
+        <div class="panel-kicker">SAVAŞ ODASI HAZIR</div>
+        <div class="crest">♛</div>
+        <h2>Rakibin bekleniyor</h2>
+        <p>Oda kodunu arkadaşına gönder. İkiniz de bağlandığınızda açık artırma başlayacak.</p>
+        <div class="room-code-wrap"><span>ODA KODU</span><strong id="roomCodeDisplay">------</strong><button id="copyRoomButton" type="button" class="copy-button">KOPYALA</button></div>
+        <div class="waiting-status"><span class="pulse"></span><span id="waitingStatus">İkinci oyuncu bekleniyor...</span></div>
+        <button id="leaveWaitingButton" class="text-button" type="button">Lobiye dön</button>
       </div>
     </section>
 
-    <!-- AÇIK ARTIRMA -->
-    <section id="auction" class="hidden">
-
-      <div class="panel">
-        <div class="row">
-          <span class="gold">ODA: <b id="auctionCode">------</b></span>
-          <span class="gold" id="phase">AÇIK ARTIRMA</span>
-        </div>
-
-        <h2 class="panel-title">KOMUTANLARIN AÇIK ARTIRMASI</h2>
-
-        <div id="players" class="players"></div>
-
-        <div class="row">
-          <span id="remaining" class="muted">Karakterler</span>
-          <span class="gold">Sıra: <b id="turn">-</b></span>
-        </div>
+    <section id="auctionScreen" class="screen hidden">
+      <div class="game-heading">
+        <div><div class="panel-kicker">KOMUTAN PAZARI</div><h2>Açık Artırma</h2></div>
+        <div class="room-pill">ODA <b id="auctionRoomCode">------</b></div>
       </div>
-
-      <div class="panel">
-        <div class="commander-card">
-          <div id="portrait" class="portrait">⚔️</div>
-
-          <div>
-            <div id="commanderType" class="tiny gold">
-              TARİHÎ KOMUTAN
+      <div class="player-board" id="playerBoard"></div>
+      <div class="auction-layout">
+        <article class="panel commander-panel">
+          <div class="commander-topline"><span id="commanderCategory" class="category-tag">TARİHÎ KOMUTAN</span><span id="remainingCount" class="remaining">37 karakter kaldı</span></div>
+          <div class="commander-main">
+            <div id="commanderPortrait" class="portrait"><span>♛</span></div>
+            <div class="commander-info">
+              <div id="commanderOrigin" class="commander-origin">İMPARATORLUK</div>
+              <h3 id="commanderName">Komutan</h3>
+              <p id="commanderBio">Komutan bilgisi</p>
+              <blockquote id="commanderQuote">“Zafer, hazırlıklı olanı sever.”</blockquote>
+              <button id="speakQuoteButton" class="voice-button" type="button">♫ Sözü seslendir</button>
             </div>
-
-            <h2 id="charName" class="commander-name">
-              Komutan bekleniyor
-            </h2>
-
-            <div id="charOrigin" class="muted"></div>
-
-            <p id="charBio"></p>
-
-            <div id="commanderQuote" class="commander-quote"></div>
-
-            <button id="speakQuote" class="secondary">
-              🔊 KOMUTANI DİNLE
-            </button>
           </div>
-        </div>
-
-        <div id="charStats" class="stats"></div>
+          <div id="commanderStats" class="stats-grid"></div>
+        </article>
+        <aside class="auction-side">
+          <article class="panel bid-panel">
+            <div class="panel-kicker">MEVCUT TEKLİF</div>
+            <div id="currentBid" class="current-bid">0 <small>ALTIN</small></div>
+            <div class="bid-detail"><span>Teklif sahibi</span><b id="bidLeader">Henüz yok</b></div>
+            <div class="bid-detail"><span>Sıra</span><b id="turnName">Bekleniyor</b></div>
+            <div id="turnNotice" class="turn-notice">Oyuncu bekleniyor</div>
+            <button id="bidButton" class="primary-button" type="button">+1 ALTIN TEKLİF VER</button>
+            <button id="yieldButton" class="secondary-button" type="button">TEKLİFTEN ÇEKİL</button>
+            <button id="skipButton" class="skip-button" type="button">TEK PAS HAKKINI KULLAN</button>
+            <div id="auctionMessage" class="form-message" aria-live="polite"></div>
+            <p class="tiny-note">Her oyuncu maç başına bir kez, teklif başlamadan pas geçebilir.</p>
+          </article>
+          <article class="panel history-panel"><div class="panel-kicker">AÇIK ARTIRMA GEÇMİŞİ</div><div id="auctionHistory" class="history-list">Henüz satış yapılmadı.</div></article>
+        </aside>
       </div>
-
-      <div class="panel">
-        <h3 class="panel-title">AÇIK ARTIRMA</h3>
-
-        <div class="center">
-          <div class="muted tiny">MEVCUT TEKLİF</div>
-          <div id="bid" class="winner">0</div>
-
-          <div class="muted tiny">AÇIK ARTIRMA LİDERİ</div>
-          <div id="leader" class="gold">Henüz yok</div>
-        </div>
-
-        <div class="auction-actions">
-          <button id="raise">TEKLİF VER</button>
-          <button id="yield" class="secondary">RAKİBE BIRAK</button>
-          <button id="skipOnce" class="danger">TEK PAS HAKKI (1)</button>
-        </div>
-
-        <p id="skipStatus" class="center muted tiny"></p>
-        <div id="actionMsg" class="message"></div>
-      </div>
-
-      <div class="panel">
-        <h3 class="panel-title">ORDULAR</h3>
-        <div id="rosters" class="rosters"></div>
-      </div>
-
-      <div class="panel">
-        <h3 class="panel-title">AÇIK ARTIRMA GEÇMİŞİ</h3>
-        <div id="auctionHistory"></div>
-      </div>
+      <div class="roster-panel panel"><div class="panel-kicker">KOMUTAN KADROLARI</div><div id="rosterBoard" class="roster-board"></div></div>
     </section>
 
-    <!-- SAVAŞ EKRANI -->
-    <section id="battle" class="hidden">
-
-      <div class="panel">
-        <h2 class="panel-title">BÜYÜK SAVAŞ</h2>
-        <p class="center muted">Komutanların ordularını meydana sür.</p>
-
-        <div id="battleTeams" class="battle-teams"></div>
-
-        <div id="battlefield" class="battlefield">
-          <div class="army">🛡️⚔️</div>
-          <div class="army">⚔️🛡️</div>
-        </div>
-
-        <div id="battleStage" class="battle-stage">
-          Ordular savaş emrini bekliyor...
-        </div>
-
-        <div class="center">
-          <button id="fight">⚔️ SAVAŞI BAŞLAT</button>
-        </div>
+    <section id="battleScreen" class="screen hidden">
+      <div class="game-heading"><div><div class="panel-kicker">SON HESAPLAŞMA</div><h2>Meydan Savaşı</h2></div><div class="room-pill">ODA <b id="battleRoomCode">------</b></div></div>
+      <div class="battle-intro"><div class="battle-flags">⚔ <span>⚔</span></div><h3>Ordular karşı karşıya</h3><p>Komutanların yetenekleri ordularının kaderini belirleyecek.</p></div>
+      <div id="battleTeams" class="battle-teams"></div>
+      <div class="battle-arena panel">
+        <div class="arena-sky"></div><div class="arena-ground"></div>
+        <div class="army army-left">🛡️<span>50.000</span></div><div class="arena-cross">⚔</div><div class="army army-right">🏹<span>50.000</span></div>
+        <div id="battleStage" class="battle-stage">Savaş emri bekleniyor</div>
       </div>
-
-      <div id="logs" class="panel logs"></div>
-
-      <!-- SAVAŞ SONUCU -->
-      <section id="result" class="panel result hidden">
-        <div class="crown">♛</div>
-        <h2 class="panel-title">SAVAŞIN SONUCU</h2>
-
-        <div id="winner" class="winner"></div>
-        <p id="winnerSub" class="muted"></p>
-
-        <h3>KALAN ASKERLER</h3>
-        <div id="survivors"></div>
-
-        <h3>SAVAŞ PUANLARI</h3>
-        <div id="scores"></div>
-
-        <div class="auction-actions">
-          <button id="restart">↻ BAŞTAN BAŞLA</button>
-          <button id="lobby" class="secondary">⌂ LOBİYE DÖN</button>
-        </div>
-      </section>
-
+      <div class="battle-controls"><button id="startBattleButton" class="primary-button" type="button">⚔ SAVAŞI BAŞLAT</button><div id="battleMessage" class="form-message"></div></div>
+      <div id="battleResult" class="panel result-panel hidden">
+        <div class="panel-kicker">SAVAŞ RAPORU</div><div class="winner-crown">♛</div><h2 id="winnerTitle">Zafer!</h2><p id="winnerSubtitle"></p>
+        <div id="scoreRows" class="score-rows"></div><div id="survivorRows" class="survivor-rows"></div>
+        <div id="battleLogs" class="battle-logs"></div>
+        <div class="result-actions"><button id="restartButton" class="primary-button" type="button">YENİDEN OYNA</button><button id="backToLobbyButton" class="secondary-button" type="button">LOBİYE DÖN</button></div>
+      </div>
     </section>
-
-    <footer class="footer">
-      TAHT SAVAŞLARI · HER KOMUTANIN BİR HİKÂYESİ VARDIR
-    </footer>
-
   </main>
-
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
