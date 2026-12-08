@@ -345,13 +345,76 @@ function renderAuction(state) {
   renderPlayers(state.players, state.turn);
 
   const commander = state.deck?.[state.index];
+
   $("remaining").textContent =
-  $DIL1 karakter kaldı;
+    ${Math.max(0, (state.deck?.length || 0) - state.index)} karakter kaldı;
 
   if (!commander) {
     $("charName").textContent = "Açık artırma tamamlandı";
     return;
   }
+
+  $("portrait").innerHTML = commander[5]
+    ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}">
+    : esc(commander[3]);
+
+  $("charName").textContent = commander[0];
+  $("charOrigin").textContent = commander[1];
+  $("charBio").textContent = commander[2];
+  $("commanderQuote").textContent = “${commander[6] || ""}”;
+
+  $("commanderType").textContent =
+    commander[7] === "bot" ? "BOT KOMUTANI" : "TARİHÎ KOMUTAN";
+
+  $("speakQuote").onclick = () => speakCommander(commander);
+
+  $("charStats").innerHTML = commander[4].map((value, index) => `
+    <div class="stat">${statNames[index]}<b>${value}</b></div>
+  `).join("");
+
+  $("bid").textContent = state.bid || "İlk teklif bekleniyor";
+
+  $("leader").textContent = state.leader === null
+    ? "Henüz yok"
+    : state.players[state.leader]?.name || "Henüz yok";
+
+  $("turn").textContent = state.players[state.turn]?.name || "Bekleniyor";
+
+  const me = state.players[playerIndex];
+
+  if (!me) {
+    throw new Error("Oyuncu bilgisi bulunamadı.");
+  }
+
+  const myTurn = state.turn === playerIndex;
+  const hasLeader = state.leader !== null;
+  const reserve = Math.max(0, 4 - me.roster.length);
+  const skipUsed = (state.skip_used || [false, false])[playerIndex];
+
+  $("raise").disabled =
+    !myTurn ||
+    me.roster.length >= 5 ||
+    me.budget < Number(state.bid || 0) + 1 + reserve;
+
+  $("yield").disabled =
+    !myTurn || !hasLeader || state.leader === playerIndex;
+
+  $("skipOnce").disabled = !myTurn || hasLeader || skipUsed;
+
+  $("skipOnce").textContent = skipUsed
+    ? "TEK PAS HAKKI KULLANILDI"
+    : "TEK PAS HAKKI (1)";
+
+  $("skipStatus").textContent = (state.skip_used || [false, false])
+    .map((used, index) =>
+      ${state.players[index].name}: ${used ? "kullanıldı" : "duruyor"}
+    )
+    .join(" • ");
+
+  renderRosters(state.players);
+  renderHistory(state.history);
+  setMessage("actionMsg", "");
+}
 
   $("portrait").innerHTML = commander[5]
     ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">
