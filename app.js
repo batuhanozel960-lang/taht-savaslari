@@ -75,7 +75,7 @@ async function render(s){
   $('players').innerHTML=p.map((x,i)=>`<div class="player ${s.turn===i?'active':''}"><div class="muted tiny">OYUNCU ${i+1}</div><b class="gold">${esc(x.name)}</b><div class="money" style="color:${budgetColor(x.budget)}">${x.budget}<small> altın</small></div><div class="budget-track"><span style="width:${x.budget/20*100}%;background:${budgetColor(x.budget)}"></span></div><div class="muted tiny">${x.roster.length}/5 komutan</div></div>`).join('');
   const c=s.deck[s.index];if(!c){$('charName').textContent='Açık artırma tamamlandı';return;}
   $('remaining').textContent=(s.deck.length-s.index)+' karakter kaldı';$('portrait').innerHTML=`<img src="${esc(c[5]||'')}" alt="${esc(c[0])}" onerror="this.remove();this.parentElement.textContent='${esc(c[3])}'">`;$('charName').textContent=c[0];$('charOrigin').textContent=c[1];$('charBio').textContent=c[2];$('commanderQuote').textContent='“'+(c[6]||'')+'”';$('commanderType').textContent=c[7]==='bot'?'BOT KOMUTANI':'TARİHÎ KOMUTAN';$('speakQuote').onclick=()=>speakCommander(c);$('charStats').innerHTML=c[4].map((v,i)=>`<div class="stat">${statNames[i]}<b>${v}</b></div>`).join('');$('bid').textContent=s.bid||'İlk teklif bekleniyor';$('leader').textContent=s.leader===null?'Henüz yok':s.players[s.leader].name;$('turn').textContent=s.players[s.turn]?.name||'Bekleniyor';
-  const myTurn=s.turn===playerIndex,hasLeader=s.leader!==null;$('turnHint').textContent=!myTurn?'Rakibinin hamlesi bekleniyor.':hasLeader&&s.leader!==playerIndex?'Teklifi artır veya komutanı rakibine bırak.':hasLeader?'Rakibin teklifine cevap vermesi bekleniyor.':skipUsed?'Teklif vermelisin; tek pas hakkını kullandın.':'Teklif ver veya maçtaki tek pas hakkını kullan.';
+  const myTurn=s.turn===playerIndex,hasLeader=s.leader!==null;
   const reserve=4-p[playerIndex].roster.length;$('raise').disabled=!myTurn||p[playerIndex].roster.length>=5||p[playerIndex].budget<s.bid+1+reserve;$('yield').disabled=!myTurn||!hasLeader||s.leader===playerIndex;$('yield').textContent='RAKİBE BIRAK';const skipUsed=(s.skip_used||[false,false])[playerIndex];$('skipOnce').disabled=!myTurn||hasLeader||skipUsed;$('skipOnce').textContent=skipUsed?'TEK PAS HAKKI KULLANILDI':'TEK PAS HAKKI (1)';$('skipStatus').textContent=(s.skip_used||[false,false]).map((v,i)=>s.players[i].name+': '+(v?'kullanıldı':'duruyor')).join(' • ');$('rosters').innerHTML=p.map(x=>`<div><b class="gold">${esc(x.name)}</b><div class="muted roster-list">${x.roster.map(c=>'♛ '+esc(c[0])).join('<br>')||'Henüz komutan yok'}</div></div>`).join('');const h=s.history||[];$('auctionHistory').innerHTML=h.length?h.slice(-6).reverse().map(x=>x.action==='skipped'?`<div class="history-row">↷ <b>${esc(x.name)}</b> · ${esc(x.buyer)} komutanı boşa düşürdü</div>`:`<div class="history-row">♛ <b>${esc(x.name)}</b> · ${esc(x.buyer)} · <span class="gold">${Number(x.price)} altın</span></div>`).join(''):'Henüz satış yapılmadı.';$('actionMsg').textContent='';
  }else if(s.phase==='battle'){
   show('battle');hide('auction');$('battleTeams').innerHTML=s.players.map(x=>`<div class="player"><b class="gold">${esc(x.name)}</b><div class="muted roster-list">${x.roster.map(c=>'♛ '+esc(c[0])).join('<br>')}</div><b class="troop-count">50.000 asker</b></div>`).join('');
@@ -112,8 +112,30 @@ function showFinalResult(r,players){
 }
 async function fight(){if(busy)return;busy=true;try{connect();const r=await rpc('ts_resolve_battle',{p_room_code:room,p_player_token:token});await sb.channel('ts-'+room).send({type:'broadcast',event:'changed',payload:{}});const s=await rpc('ts_get_room',{p_room_code:room,p_player_token:token});await render(s);}catch(e){$('battleStage').textContent=e.message;}finally{busy=false;}}
 async function restartGame(){if(busy)return;const ok=confirm('Aynı odada yeni oyun başlatılsın mı? İki oyuncunun altını ve komutan kadrosu sıfırlanacak.');if(!ok)return;busy=true;try{const state=await rpc('ts_restart_room',{p_room_code:room,p_player_token:token,p_deck:shuffle(commanders)});localStorage.removeItem('ts_battle_seen_'+room);await sb.channel('ts-'+room).send({type:'broadcast',event:'changed',payload:{}});$('logs').innerHTML='';hide('result');await render(state);subscribe();}catch(e){$('battleStage').textContent=e.message;}finally{busy=false;}}
-function returnToLobby(){if(!confirm('Lobiye dönersen mevcut oda bu ekranda bırakılır. Yeni oda oluşturabilir veya başka oda koduyla katılabilirsin.'))return;if(channel&&sb)sb.removeChannel(channel);if(poll)clearInterval(poll);localStorage.removeItem('ts_room');localStorage.removeItem('ts_token');localStorage.removeItem('ts_player');room=null;token=null;playerIndex=null;hide('battle');hide('auction');hide('waiting');show('setup');$('name').value='';$('code').value='';setupMessage('Yeni bir oda oluşturabilir veya arkadaşının oda koduyla katılabilirsin.');}
+function returnToLobby() {
+  if (!confirm('Lobiye dönersen mevcut oda bu ekranda bırakılır.\nYeni oda oluşturabilir veya başka oda koduyla katılabilirsin.')) return;
 
+  if (channel && sb) sb.removeChannel(channel);
+  if (poll) clearInterval(poll);
+
+  localStorage.removeItem('ts_room');
+  localStorage.removeItem('ts_token');
+  localStorage.removeItem('ts_player');
+
+  room = null;
+  token = null;
+  playerIndex = null;
+
+  hide('battle');
+  hide('auction');
+  hide('waiting');
+  show('setup');
+
+  $('name').value = '';
+  $('code').value = '';
+
+  setupMessage('Yeni bir oda oluşturabilir veya arkadaşının oda koduyla katılabilirsin.');
+}
 // Browser-native Turkish narration. These are theatrical game voices, not historical voice clones.
 function speakCommander(c){
  if(!('speechSynthesis' in window)){ $('actionMsg').textContent='Bu tarayıcı sesli okumayı desteklemiyor.'; return; }
