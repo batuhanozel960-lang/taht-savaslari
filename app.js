@@ -308,24 +308,31 @@ function renderRosters(players) {
 }
 
 function renderHistory(history) {
-  const items = (history || []).slice(-8);
-
-  $("auctionHistory").innerHTML = items.length
-    ? items.map(item => `
-        <div class="history-row">
-          <b>${esc(item.name || item.player || "Oyuncu")}</b>
-          <span>${esc(item.action || "İşlem")}</span>
-        </div>
-      `).join("")
-    : "Henüz satış yapılmadı.";
-}
   const items = (history || []).slice(-8).reverse();
 
   $("auctionHistory").innerHTML = items.length
-    ? items.map(item => item.action === "skipped"
-      ? <div class="history-row">↷ <b>${esc(item.name)}</b> · ${esc(item.buyer)} komutanı boşa düşürdü</div>
-      : <div class="history-row">♛ <b>${esc(item.name)}</b> · ${esc(item.buyer)} · <span class="gold">${Number(item.price)} altın</span></div>
-    ).join("")
+    ? items.map(item => {
+        if (item.action === "skipped") {
+          return `
+            <div class="history-row">
+              <b>${esc(item.name || "Komutan")}</b>
+              <span>Komutan boş geçildi.</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="history-row">
+            <b>${esc(item.name || "Komutan")}</b>
+            <span>
+              ${esc(item.buyer || "Oyuncu")}
+              <span class="gold">
+                ${Number(item.price || 0)} altın
+              </span>
+            </span>
+          </div>
+        `;
+      }).join("")
     : "Henüz satış yapılmadı.";
 }
 
