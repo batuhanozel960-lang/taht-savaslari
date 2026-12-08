@@ -347,7 +347,7 @@ function renderAuction(state) {
   const commander = state.deck?.[state.index];
 
   $("remaining").textContent =
-    ${Math.max(0, (state.deck?.length || 0) - state.index)} karakter kaldı;
+  ${Math.max(0, (state.deck?.length || 0) - state.index)} karakter kaldı;
 
   if (!commander) {
     $("charName").textContent = "Açık artırma tamamlandı";
@@ -355,8 +355,8 @@ function renderAuction(state) {
   }
 
   $("portrait").innerHTML = commander[5]
-    ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}">
-    : esc(commander[3]);
+  ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}">
+  : esc(commander[3]);
 
   $("charName").textContent = commander[0];
   $("charOrigin").textContent = commander[1];
