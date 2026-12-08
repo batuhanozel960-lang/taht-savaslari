@@ -335,11 +335,11 @@ function renderAuction(state) {
     return;
   }
 
-  $('portrait').innerHTML = commander[5]
+ $('portrait').innerHTML = commander[5]
     ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">
     : esc(commander[3]);
 
- $('charName').textContent = commander[0];
+  $('charName').textContent = commander[0];
   $('charOrigin').textContent = commander[1];
   $('charBio').textContent = commander[2];
   $('commanderQuote').textContent = “${commander[6] || ''}”;
