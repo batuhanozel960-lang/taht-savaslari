@@ -327,7 +327,7 @@ function renderAuction(state) {
 
   const commander = state.deck?.[state.index];
 
-  $('remaining').textContent =
+ $('remaining').textContent =
     ${Math.max(0, (state.deck?.length || 0) - state.index)} karakter kaldı;
 
   if (!commander) {
@@ -338,19 +338,20 @@ function renderAuction(state) {
   $('portrait').innerHTML = commander[5]
     ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">
     : esc(commander[3]);
-  $('charName').textContent = commander[0];
+
+ $('charName').textContent = commander[0];
   $('charOrigin').textContent = commander[1];
   $('charBio').textContent = commander[2];
   $('commanderQuote').textContent = “${commander[6] || ''}”;
 
- $('commanderQuote').textContent = “${commander[6] || ''}”;
+  $('commanderType').textContent =
     commander[7] === 'bot' ? 'BOT KOMUTANI' : 'TARİHÎ KOMUTAN';
 
   $('speakQuote').onclick = () => speakCommander(commander);
 
-  $('charStats').innerHTML = commander[4].map((value, index) => `
+  $('charStats').innerHTML = commander[4].map((value, index) =>
     <div class="stat">${statNames[index]}<b>${value}</b></div>
-  `).join('');
+  ).join('');
 
   $('bid').textContent = state.bid || 'İlk teklif bekleniyor';
 
