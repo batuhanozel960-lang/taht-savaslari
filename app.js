@@ -335,7 +335,7 @@ function renderAuction(state) {
   }
 
  $('portrait').innerHTML = commander[5]
-    ? <img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">`
+    ? `<img src="${esc(commander[5])}" alt="${esc(commander[0])}" onerror="this.remove();this.parentElement.textContent='${esc(commander[3])}'">`
     : esc(commander[3]);
 
   $('charName').textContent = commander[0];
