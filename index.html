@@ -1,23 +1,722 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0d">
-<title>Taht Savaşları</title>
-<style>
-:root{color-scheme:dark;--bg:#090a0d;--panel:#171719;--line:#71552c;--gold:#e7c47b;--muted:#b8ad98;--green:#22c55e;--red:#ef4444}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#49341b 0,#1b140e 33%,#090a0d 76%);color:#f4ead8;font-family:Georgia,serif;min-height:100vh}.wrap{max-width:940px;margin:auto;padding:18px}.head{text-align:center;border-bottom:1px solid var(--line);padding:18px 0 22px}.eyebrow{font:11px Arial;letter-spacing:.32em;color:var(--gold)}h1{font-size:clamp(28px,6vw,46px);letter-spacing:.12em;margin:12px 0;text-shadow:0 2px 18px #b8863b55}.muted{color:var(--muted)}.gold{color:var(--gold)}.panel{background:linear-gradient(145deg,#211e19,#141416);border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0;box-shadow:0 10px 28px #0006}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.btn,.ghost{padding:12px 14px;border-radius:9px;font:bold 14px Georgia;cursor:pointer;transition:filter .2s,transform .2s}.btn:hover,.ghost:hover{filter:brightness(1.15);transform:translateY(-1px)}.btn{background:linear-gradient(130deg,#e4c27b,#9a6c2b);color:#171109;border:1px solid #f2d798}.ghost{border:1px solid #80643a;background:#28231b;color:#f3e6cb}.btn:disabled,.ghost:disabled{opacity:.35;cursor:not-allowed;transform:none}input{width:100%;padding:12px;background:#0c0c0e;border:1px solid #705a37;color:white;border-radius:8px;margin:6px 0 12px;font:15px Arial}label{font:12px Arial;color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.portrait{height:240px;border-radius:12px;background:radial-gradient(ellipse,#a58a5a,#30271b 72%);display:grid;place-items:center;overflow:hidden;margin:10px 0;border:1px solid #80683f;box-shadow:inset 0 0 40px #0008}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 30%}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.stat{background:#29251e;border-radius:7px;text-align:center;padding:8px 2px;font:10px Arial;color:var(--muted)}.stat b{display:block;color:var(--gold);font:bold 15px Georgia;margin-top:4px}.player{background:linear-gradient(140deg,#29251f,#19191a);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.player.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px #c89c4a22}.money{font:bold 25px Georgia;margin-top:5px;transition:color .3s}.money small{font:12px Arial;color:var(--muted)}.budget-track{height:5px;background:#37302a;border-radius:8px;overflow:hidden;margin:7px 0}.budget-track span{height:100%;display:block;border-radius:8px;transition:width .35s,background .35s}.tiny{font:11px Arial}.roster-list{font:12px Arial;line-height:1.9;margin-top:7px}.hidden{display:none!important}.log{border-left:2px solid #bd9148;padding:10px 12px;background:#26221b;border-radius:0 7px 7px 0;font-size:13px;margin:8px 0}.log.reveal{animation:appear .55s ease both}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.bar{height:9px;background:#383126;border-radius:8px;overflow:hidden;margin:7px 0}.fill{height:100%;background:linear-gradient(90deg,#c39b53,#e5c17a)}.notice{font:12px Arial;color:var(--muted);line-height:1.5}.badge{font:11px Arial;border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--gold)}.troop-count{display:block;margin-top:12px;color:var(--gold)}.music-button{position:fixed;right:15px;bottom:15px;z-index:20;border:1px solid #977642;background:#17130e;color:#e9cc8d;padding:11px 14px;border-radius:99px;font:12px Arial;box-shadow:0 4px 18px #0008}.battlefield{height:185px;border:1px solid #73582f;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(#171b24 0%,#51412d 54%,#2b251d 100%);margin:12px 0}.battlefield:before{content:'⚔';position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:38px;color:#f1d08a;opacity:.75;text-shadow:0 0 18px #ffd783}.battlefield:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#172235aa,transparent 45%,transparent 55%,#451d1daa);pointer-events:none}.armyline{position:absolute;top:38%;font-size:clamp(20px,4vw,34px);letter-spacing:2px;white-space:nowrap;z-index:1}.armyline.left{left:3%}.armyline.right{right:3%}.battlefield.animate .armyline.left{animation:advanceL 1.5s ease-in-out 1}.battlefield.animate .armyline.right{animation:advanceR 1.5s ease-in-out 1}@keyframes advanceL{50%{transform:translateX(100px) scale(1.12)}100%{transform:translateX(0)}}@keyframes advanceR{50%{transform:translateX(-100px) scale(1.12)}100%{transform:translateX(0)}}.battle-stage{text-align:center;min-height:44px;color:#f0d28e;font-weight:bold;letter-spacing:.04em}.battle-flash{animation:flash .7s ease}@keyframes flash{0%,100%{filter:brightness(1)}50%{filter:brightness(2.2)}}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.winner-title{font-size:clamp(24px,5vw,34px);text-shadow:0 0 18px #e7c47b55}.history-row{padding:7px 0;border-bottom:1px solid #493a25}.history-row:last-child{border:0}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media(max-width:560px){.wrap{padding:11px}.panel{padding:13px}.stats{grid-template-columns:repeat(5,1fr)}.btn,.ghost{font-size:12px;padding:11px 7px}.portrait{height:190px}.result-actions{grid-template-columns:1fr}.armyline{font-size:19px}}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Taht Savaşları</title>
 
-.commander-showcase{display:grid;grid-template-columns:minmax(130px,.85fr) minmax(0,1.15fr);gap:12px;align-items:stretch;margin:12px 0}.commander-showcase .portrait{height:245px;margin:0;display:flex;align-items:center;justify-content:center}.commander-showcase .portrait img{width:100%;height:100%;object-fit:cover}.commander-quote{border:1px solid #8a6b39;border-radius:12px;background:linear-gradient(145deg,#2a2118,#171513);padding:13px;display:flex;flex-direction:column;justify-content:center;gap:10px}.commander-quote blockquote{margin:4px 0;color:#f1d28c;font:italic 19px/1.4 Georgia,serif}.voice-btn{font-size:10px;padding:7px 9px}.auction-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.battlefield{height:230px;background:linear-gradient(#171b2b 0%,#9b5934 48%,#33251b 100%);isolation:isolate}.battlefield:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#ffbd6b55,transparent 52%),linear-gradient(180deg,#151a2a66,transparent 60%);z-index:-1}.battle-sky{position:absolute;inset:0;background:linear-gradient(90deg,#20365388,transparent 48%,transparent 52%,#5d252588);z-index:0}.battle-banner{position:absolute;top:8px;z-index:4;color:#f2d69a;font:bold 10px Georgia;text-shadow:0 2px 5px #000}.left-banner{left:10px}.right-banner{right:10px}.armyline{top:45%;font-size:clamp(22px,5vw,40px);z-index:3;filter:drop-shadow(0 5px 5px #000)}.battlefield.animate .armyline.left{animation:advanceL 1.35s cubic-bezier(.2,.8,.2,1) 1}.battlefield.animate .armyline.right{animation:advanceR 1.35s cubic-bezier(.2,.8,.2,1) 1}.battle-clash{position:absolute;z-index:5;left:50%;top:44%;transform:translate(-50%,-50%) scale(.2);opacity:0;font-size:54px;color:#ffe2a2;text-shadow:0 0 22px #ffb84a}.battlefield.animate .battle-clash{animation:clash .8s ease .7s both}@keyframes clash{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-35deg)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.35) rotate(15deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(45deg)}}.battle-dust{position:absolute;inset:auto 0 0;height:40%;background:radial-gradient(ellipse at 20% 100%,#c58c4a55,transparent 55%),radial-gradient(ellipse at 80% 100%,#c58c4a55,transparent 55%);z-index:2;animation:dust 2.8s ease-in-out infinite alternate}@keyframes dust{from{transform:translateX(-3%) scaleY(.85);opacity:.45}to{transform:translateX(3%) scaleY(1.1);opacity:.85}}.battlefield[data-phase="2"] .armyline{filter:drop-shadow(0 0 9px #ffd17a)}.battlefield[data-phase="4"] .battle-dust{background:radial-gradient(ellipse at 50% 100%,#e2a44c99,transparent 65%)}.battlefield[data-phase="5"]{filter:contrast(1.15) saturate(1.15)}.log.reveal{animation:appear .65s ease both}@media(max-width:560px){.commander-showcase{grid-template-columns:1fr}.commander-showcase .portrait{height:210px}.auction-actions{grid-template-columns:1fr}.commander-quote blockquote{font-size:17px}}
+  <style>
+    :root {
+      --bg: #090909;
+      --panel: #151515;
+      --panel2: #1d1a14;
+      --gold: #d5ad55;
+      --gold-light: #f3d78e;
+      --text: #f4f0e7;
+      --muted: #a7a092;
+      --red: #a83232;
+      --green: #27834d;
+      --border: #4a3b20;
+    }
 
-</style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at top, #302515 0%, #11100d 40%, #070707 100%);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 18px;
+      background: linear-gradient(145deg, #d5ad55, #98702b);
+      color: #171109;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.15);
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .35;
+      filter: grayscale(.6);
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      color: white;
+      background: #0c0c0c;
+      border: 1px solid #66512c;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--gold-light);
+    }
+
+    .container {
+      width: min(1100px, 94%);
+      margin: auto;
+      padding: 22px 0 55px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 30px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .crown {
+      font-size: 42px;
+      color: var(--gold);
+    }
+
+    h1 {
+      color: var(--gold-light);
+      font-size: clamp(30px, 6vw, 52px);
+      letter-spacing: 4px;
+      margin: 8px 0;
+      text-shadow: 0 3px 15px #8a641c55;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    h2, h3 {
+      color: var(--gold-light);
+    }
+
+    .panel {
+      background: linear-gradient(145deg, #1a1916, #101010);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px #0008;
+    }
+
+    .panel-title {
+      text-align: center;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-top: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .setup-grid input {
+      grid-column: 1 / -1;
+    }
+
+    .setup-grid button {
+      width: 100%;
+    }
+
+    .secondary {
+      background: #25221b;
+      color: var(--gold-light);
+      border-color: var(--border);
+    }
+
+    .danger {
+      background: #642626;
+      color: white;
+      border-color: #8d3d3d;
+    }
+
+    .music-button {
+      display: block;
+      margin: 18px auto 0;
+      background: #201d16;
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .message {
+      min-height: 22px;
+      text-align: center;
+      color: #e7bd70;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .room-code {
+      color: var(--gold-light);
+      font-size: 30px;
+      letter-spacing: 6px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .gold {
+      color: var(--gold-light);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .tiny {
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .players {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 18px 0;
+    }
+
+    .player {
+      background: #111;
+      border: 1px solid #554323;
+      border-radius: 9px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .player.active {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 15px #d5ad5530;
+    }
+
+    .money {
+      font-size: 27px;
+      font-weight: bold;
+      margin: 7px 0;
+    }
+
+    .budget-track, .bar {
+      height: 9px;
+      background: #35312a;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .budget-track span, .fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #a4772d, #f1d17b);
+      border-radius: 20px;
+      transition: width .4s;
+    }
+
+    .commander-card {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 100%;
+      height: 230px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, #302719, #090909);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      color: var(--gold);
+      font-size: 65px;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .commander-name {
+      font-size: clamp(25px, 4vw, 38px);
+      margin: 5px 0;
+      color: var(--gold-light);
+    }
+
+    .commander-quote {
+      color: #e0c88e;
+      font-style: italic;
+      line-height: 1.6;
+      border-left: 2px solid var(--gold);
+      padding-left: 12px;
+      margin: 15px 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 10px 4px;
+      background: #262116;
+      border: 1px solid #4d3b1e;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stat b {
+      display: block;
+      color: var(--gold-light);
+      font-size: 20px;
+      margin-top: 5px;
+    }
+
+    .auction-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .auction-actions button {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .rosters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .roster-list {
+      line-height: 1.9;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .history-row {
+      padding: 9px 0;
+      border-bottom: 1px solid #302a20;
+      font-size: 14px;
+    }
+
+    .battle-teams {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .troop-count {
+      display: block;
+      font-size: 23px;
+      color: var(--gold-light);
+      margin-top: 12px;
+    }
+
+    .battlefield {
+      position: relative;
+      min-height: 220px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      border: 1px solid #67502b;
+      border-radius: 12px;
+      background:
+        linear-gradient(180deg, #25201a 0%, #55412a 45%, #20180f 100%);
+      margin: 18px 0;
+    }
+
+    .battlefield::before {
+      content: "⚔️";
+      position: absolute;
+      font-size: 110px;
+      color: #d8b86b25;
+    }
+
+    .army {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(34px, 7vw, 70px);
+      text-shadow: 0 4px 10px #000;
+    }
+
+    .battlefield.animate .army:first-child {
+      animation: advanceLeft 1.2s ease-in-out;
+    }
+
+    .battlefield.animate .army:last-child {
+      animation: advanceRight 1.2s ease-in-out;
+    }
+
+    .battlefield.battle-flash {
+      animation: flash .45s;
+    }
+
+    @keyframes advanceLeft {
+      50% { transform: translateX(30px) scale(1.15); }
+    }
+
+    @keyframes advanceRight {
+      50% { transform: translateX(-30px) scale(1.15); }
+    }
+
+    @keyframes flash {
+      50% { filter: brightness(1.7); }
+    }
+
+    .battle-stage {
+      text-align: center;
+      color: var(--gold-light);
+      line-height: 1.6;
+      font-size: 17px;
+      min-height: 50px;
+    }
+
+    .logs {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .log {
+      padding: 13px;
+      border-bottom: 1px solid #403522;
+      line-height: 1.6;
+    }
+
+    .reveal {
+      animation: reveal .5s ease;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result {
+      text-align: center;
+      border: 1px solid var(--gold);
+      background: radial-gradient(ellipse, #403019, #15120d 75%);
+    }
+
+    .winner {
+      font-size: clamp(27px, 5vw, 42px);
+      color: var(--gold-light);
+      margin: 15px 0;
+    }
+
+    .survivor-row, .score-row {
+      padding: 14px 0;
+      border-bottom: 1px solid #41341f;
+      text-align: left;
+    }
+
+    .survivor-row .row, .score-row .row {
+      margin-bottom: 7px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #777064;
+      font-size: 12px;
+      padding: 25px 0;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: 94%;
+        padding-top: 10px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .commander-card {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait {
+        height: 220px;
+        max-width: 260px;
+        margin: auto;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .players, .battle-teams, .rosters {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .player {
+        padding: 11px;
+      }
+
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .setup-grid input {
+        grid-column: auto;
+      }
+
+      .auction-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .auction-actions button {
+        min-width: 0;
+        padding: 12px 7px;
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<button id="music" class="music-button">♫ SAVAŞ MÜZİĞİNİ AÇ</button>
-<main class="wrap">
-<header class="head"><div class="eyebrow">STRATEJİ • İKTİDAR • FETİH</div><h1>TAHT SAVAŞLARI</h1><div class="muted">Tarihin hükümdarları açık artırmada</div><div class="notice" style="margin-top:9px">IV. SÜRÜM • 30 TARİHÎ KOMUTAN + 7 BOT</div></header>
-<section id="setup" class="panel"><div class="gold" style="font-size:21px">İmparatorluğunu kur</div><p class="muted">Oda oluştur veya arkadaşının oda koduyla katıl. Her oyuncu 20 altınla başlar. 30 tarihî komutan ve 7 zayıf bot her maçta karışık sırayla gelir.</p><label>Oyuncu adın</label><input id="name" maxlength="18" placeholder="Adın"><div class="grid"><button class="btn" id="create">ODA OLUŞTUR</button><input id="code" placeholder="ODA KODU" style="text-transform:uppercase;margin:0"></div><button class="ghost" id="join" style="width:100%;margin-top:9px">ARKADAŞININ ODASINA KATIL</button><div id="setupMsg" class="notice" style="margin-top:12px"></div></section>
-<section id="waiting" class="panel hidden"><div class="row"><span class="gold">OYUN ODASI</span><span class="badge">ARKADAŞINI BEKLE</span></div><div id="roomCode" style="font-size:32px;letter-spacing:.18em;text-align:center;color:var(--gold);padding:18px"></div><button id="copy" class="ghost" style="width:100%">ODA KODUNU KOPYALA</button><p id="waitingText" class="notice" style="text-align:center"></p></section>
-<section id="auction" class="hidden"><div class="row"><div><div class="muted tiny">AÇIK ARTIRMA ODASI</div><b id="auctionCode" class="gold"></b></div><span id="phase" class="badge">AÇIK ARTIRMA</span></div><div id="players" class="grid"></div><div class="panel"><div class="row"><span class="gold">AÇIK ARTIRMADAKİ KOMUTAN</span><span id="remaining" class="muted tiny"></span></div><div class="commander-showcase"><div class="portrait" id="portrait">♛</div><div class="commander-quote"><div class="row"><span id="commanderType" class="badge">TARİHÎ KOMUTAN</span><button id="speakQuote" class="ghost voice-btn">🔊 SÖZÜNÜ DİNLE</button></div><blockquote id="commanderQuote">“”</blockquote><div class="notice">Oyuna özel dramatize söz; tarihsel alıntı değildir. Ses, cihazın Türkçe konuşma motoruyla üretilir.</div></div></div><h2 id="charName" class="gold" style="text-align:center;margin:6px 0"></h2><div id="charOrigin" class="muted" style="text-align:center;font:12px Arial"></div><p id="charBio" style="text-align:center;line-height:1.5"></p><div id="charStats" class="stats"></div><div class="grid" style="text-align:center;margin:16px 0"><div><div class="muted tiny">GÜNCEL TEKLİF</div><div id="bid" class="gold" style="font-size:26px">-</div></div><div><div class="muted tiny">TEKLİF SAHİBİ</div><b id="leader"></b></div></div><div class="panel" style="text-align:center;margin:0;background:#29251e"><div class="muted tiny">SIRA SENDE</div><b id="turn" class="gold" style="font-size:20px"></b><div id="turnHint" class="notice"></div></div><div class="auction-actions"><button class="btn" id="raise">+1 ALTIN TEKLİF</button><button class="ghost" id="yield">RAKİBE BIRAK</button><button class="ghost" id="skipOnce">TEK PAS HAKKI (1)</button></div><div id="skipStatus" class="notice" style="text-align:center;margin-top:7px"></div><div id="actionMsg" class="notice" style="text-align:center;margin-top:10px"></div></div><div class="panel"><div class="gold">Komutan kadroları</div><div id="rosters" class="grid" style="margin-top:10px"></div></div><div class="panel"><div class="gold">Son satışlar</div><div id="auctionHistory" class="notice" style="margin-top:9px">Henüz satış yapılmadı.</div></div></section>
-<section id="battle" class="hidden"><div class="panel" style="text-align:center"><div class="eyebrow">SON HESAPLAŞMA</div><h2 class="gold">⚔ KOMUTANLAR SAVAŞI ⚔</h2><p class="muted">50.000 asker vs. 50.000 asker • Düz ova • Eşit birlikler</p><div id="battleTeams" class="grid" style="text-align:left"></div><div id="battlefield" class="battlefield"><div class="battle-sky"></div><div class="battle-banner left-banner">⚑ BATUHAN</div><div class="battle-banner right-banner">⚑ HACI</div><div class="armyline left">🛡️ 🏹 ⚔️ 🏇 🛡️</div><div class="armyline right">🛡️ 🏇 ⚔️ 🏹 🛡️</div><div class="battle-dust"></div><div class="battle-clash">⚔</div></div><div id="battleStage" class="battle-stage">Ordular savaş emrini bekliyor...</div><button id="fight" class="btn" style="width:100%;margin-top:8px">⚔ SAVAŞI BAŞLAT</button></div><div id="result" class="hidden"><div class="panel" style="text-align:center"><div class="eyebrow">SAVAŞIN GALİBİ</div><h2 id="winner" class="gold winner-title"></h2><p id="winnerSub" class="muted"></p><div class="result-actions"><button id="restart" class="btn">↻ BAŞTAN BAŞLA</button><button id="lobby" class="ghost">⌂ LOBİYE DÖN</button></div></div><div class="panel"><div class="gold">Savaş meydanı raporu</div><div id="logs"></div></div><div class="panel"><div class="gold">Son asker durumu</div><div id="survivors"></div></div><div class="panel"><div class="gold">Komutanların savaş puanları</div><div id="scores"></div></div></div></section>
-</main>
-<script type="module" src="./app.js"></script>
-</body></html>
+  <main class="container">
+
+    <header class="header">
+      <div class="crown">♛</div>
+      <h1>TAHT SAVAŞLARI</h1>
+      <div class="subtitle">KOMUTANLARIN MÜCADELESİ</div>
+    </header>
+
+    <!-- OYUN KURULUMU -->
+    <section id="setup" class="panel">
+      <h2 class="panel-title">SAVAŞA KATIL</h2>
+
+      <p class="center muted">
+        Kendi ordunu kur. Komutanlarını seç. Taht için savaş.
+      </p>
+
+      <div class="setup-grid">
+        <input
+          id="name"
+          type="text"
+          maxlength="24"
+          placeholder="Oyuncu adını yaz"
+          autocomplete="nickname"
+        >
+
+        <button id="create">♛ ODA OLUŞTUR</button>
+
+        <input
+          id="code"
+          type="text"
+          maxlength="8"
+          placeholder="Arkadaşının oda kodu"
+          autocomplete="off"
+        >
+
+        <button id="join" class="secondary">⚔️ ODAYA KATIL</button>
+      </div>
+
+      <button id="music" class="music-button">
+        ♫ SAVAŞ MÜZİĞİNİ AÇ
+      </button>
+
+      <div id="setupMsg" class="message"></div>
+    </section>
+
+    <!-- BEKLEME EKRANI -->
+    <section id="waiting" class="panel hidden">
+      <h2 class="panel-title">SAVAŞ ODASI</h2>
+
+      <p class="center muted">Arkadaşını bu odaya davet et.</p>
+
+      <div id="roomCode" class="room-code">------</div>
+
+      <div class="center">
+        <button id="copy">ODA KODUNU KOPYALA</button>
+      </div>
+
+      <p id="waitingText" class="center gold">
+        Arkadaşının katılması bekleniyor.
+      </p>
+
+      <div class="center muted tiny">
+        İKİ OYUNCU KATILDIĞINDA AÇIK ARTIRMA BAŞLAYACAK
+      </div>
+    </section>
+
+    <!-- AÇIK ARTIRMA -->
+    <section id="auction" class="hidden">
+
+      <div class="panel">
+        <div class="row">
+          <span class="gold">ODA: <b id="auctionCode">------</b></span>
+          <span class="gold" id="phase">AÇIK ARTIRMA</span>
+        </div>
+
+        <h2 class="panel-title">KOMUTANLARIN AÇIK ARTIRMASI</h2>
+
+        <div id="players" class="players"></div>
+
+        <div class="row">
+          <span id="remaining" class="muted">Karakterler</span>
+          <span class="gold">Sıra: <b id="turn">-</b></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="commander-card">
+          <div id="portrait" class="portrait">⚔️</div>
+
+          <div>
+            <div id="commanderType" class="tiny gold">
+              TARİHÎ KOMUTAN
+            </div>
+
+            <h2 id="charName" class="commander-name">
+              Komutan bekleniyor
+            </h2>
+
+            <div id="charOrigin" class="muted"></div>
+
+            <p id="charBio"></p>
+
+            <div id="commanderQuote" class="commander-quote"></div>
+
+            <button id="speakQuote" class="secondary">
+              🔊 KOMUTANI DİNLE
+            </button>
+          </div>
+        </div>
+
+        <div id="charStats" class="stats"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">AÇIK ARTIRMA</h3>
+
+        <div class="center">
+          <div class="muted tiny">MEVCUT TEKLİF</div>
+          <div id="bid" class="winner">0</div>
+
+          <div class="muted tiny">AÇIK ARTIRMA LİDERİ</div>
+          <div id="leader" class="gold">Henüz yok</div>
+        </div>
+
+        <div class="auction-actions">
+          <button id="raise">TEKLİF VER</button>
+          <button id="yield" class="secondary">RAKİBE BIRAK</button>
+          <button id="skipOnce" class="danger">TEK PAS HAKKI (1)</button>
+        </div>
+
+        <p id="skipStatus" class="center muted tiny"></p>
+        <div id="actionMsg" class="message"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">ORDULAR</h3>
+        <div id="rosters" class="rosters"></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">AÇIK ARTIRMA GEÇMİŞİ</h3>
+        <div id="auctionHistory"></div>
+      </div>
+    </section>
+
+    <!-- SAVAŞ EKRANI -->
+    <section id="battle" class="hidden">
+
+      <div class="panel">
+        <h2 class="panel-title">BÜYÜK SAVAŞ</h2>
+        <p class="center muted">Komutanların ordularını meydana sür.</p>
+
+        <div id="battleTeams" class="battle-teams"></div>
+
+        <div id="battlefield" class="battlefield">
+          <div class="army">🛡️⚔️</div>
+          <div class="army">⚔️🛡️</div>
+        </div>
+
+        <div id="battleStage" class="battle-stage">
+          Ordular savaş emrini bekliyor...
+        </div>
+
+        <div class="center">
+          <button id="fight">⚔️ SAVAŞI BAŞLAT</button>
+        </div>
+      </div>
+
+      <div id="logs" class="panel logs"></div>
+
+      <!-- SAVAŞ SONUCU -->
+      <section id="result" class="panel result hidden">
+        <div class="crown">♛</div>
+        <h2 class="panel-title">SAVAŞIN SONUCU</h2>
+
+        <div id="winner" class="winner"></div>
+        <p id="winnerSub" class="muted"></p>
+
+        <h3>KALAN ASKERLER</h3>
+        <div id="survivors"></div>
+
+        <h3>SAVAŞ PUANLARI</h3>
+        <div id="scores"></div>
+
+        <div class="auction-actions">
+          <button id="restart">↻ BAŞTAN BAŞLA</button>
+          <button id="lobby" class="secondary">⌂ LOBİYE DÖN</button>
+        </div>
+      </section>
+
+    </section>
+
+    <footer class="footer">
+      TAHT SAVAŞLARI · HER KOMUTANIN BİR HİKÂYESİ VARDIR
+    </footer>
+
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
