@@ -21,7 +21,7 @@ create or replace function public.ts_create_room(p_name text,p_deck jsonb)
 returns jsonb language plpgsql security definer set search_path=public,extensions as $$
 declare c text; t text:=gen_random_uuid()::text; s jsonb;
 begin
- if jsonb_array_length(p_deck)< 13 then raise exception 'Karakter havuzu 13 isim olmalı.'; end if;
+ if jsonb_array_length(p_deck)<:13 then raise exception 'Karakter havuzu 13 isim olmalı.'; end if;
  loop c:=upper(substr(encode(gen_random_bytes(4),'hex'),1,6)); exit when not exists(select 1 from ts_rooms where room_code=c); end loop;
  s:=jsonb_build_object('phase','waiting','players',jsonb_build_array(jsonb_build_object('name',left(coalesce(nullif(trim(p_name),''),'Oyuncu 1'),18),'budget',20,'roster','[]'::jsonb)),'tokens',jsonb_build_array(t),'deck',p_deck,'index',0,'turn',0,'bid',0,'leader',null,'passed','[]'::jsonb,'battle_result',null);
  insert into ts_rooms(room_code,state) values(c,s);
